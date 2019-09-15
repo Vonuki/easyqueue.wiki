@@ -17,8 +17,8 @@ AvgMin: Среднее время ( в мин.) обработки одного 
 ### Item: Элемент очереди
 Status:
  * 0 - Активный элемент очерди (In Queue)
- * 1 - Обработанный (архивированный) элемент очереди (Archived|Worked)
- * 2 - Элемент на обработке  оператора (In Work)
+ * 1 - Элемент на обработке  оператора (In Work)
+ * 2 - Обработанный (архивированный) элемент очереди (Archived|Worked)
  * 3 - Отменненный элемент клиентом (Canceled)
 
 RestTime: Среднее расчетное время обработки ( Длина очереди * среднее время обработки)
@@ -27,6 +27,12 @@ Position:
 * i - Номер элемента в очереди
 * номер элемента На Обработке = 0;
 * Архивный элемент|Отменненный элемент  = -1
+
+Actions with Item:
+  * put in position | create (status = 0; position = depending from queue; rest time) 
+  * handle (status = 1; position = 0)
+  * finish (status = 2; position = -1)
+  * cancel (status = 3; position = -1)
 
 ### Owner: Владелец очереди или Items
 Status:
